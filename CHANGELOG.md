@@ -1,8 +1,8 @@
-# Release Notes
+# Changelog
 
-## [Unreleased](https://github.com/pjuros/dynamic-components/compare/v0.1.0...1.x)
+## Unreleased
 
+### Added
 
-## [v0.1.0](https://github.com/pjuros/dynamic-components/compare/...v0.1.0) - 202x-xx-xx
-
-Initial pre-release.
+- Livewire forms for creating, editing, and deleting Eloquent records.
+- Searchable, sortable Livewire tables with pagination and per-user column preferences.
