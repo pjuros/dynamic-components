@@ -1,0 +1,69 @@
+# Composer
+/vendor/
+/composer.phar
+composer.lock
+auth.json
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Laravel runtime files
+/bootstrap/cache/*.php
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/pail
+
+# Build and test artifacts
+/build/
+/coverage/
+.phpunit.cache/
+.phpunit.result.cache
+.pest.cache/
+.php-cs-fixer.cache
+.pint.cache
+
+# Local configuration overrides
+/phpunit.xml
+/phpstan.neon
+
+# Logs and databases
+*.log
+*.sqlite
+*.sqlite-*
+*.sql.gz
+
+# Frontend dependencies
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Laravel IDE Helper
+/_ide_helper.php
+/_ide_helper_models.php
+/.phpstorm.meta.php
+
+# IDE and editors
+.fleet/
+.idea/
+.nova/
+.phpactor.json
+.vscode/
+.zed/
+*.swp
+*.swo
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
