@@ -1,7 +1,7 @@
 laravel: '@testbench'
 
 providers:
-  # - Workbench\App\Providers\WorkbenchServiceProvider
+  - Pjuros\DynamicComponents\DynamicComponentsServiceProvider
 
 migrations:
   - workbench/database/migrations

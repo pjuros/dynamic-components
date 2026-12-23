@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace DynamicComponents\DynamicComponents\Console\Commands;
+namespace Pjuros\DynamicComponents\Console\Commands;
 
 use Illuminate\Console\Command;
 

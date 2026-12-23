@@ -18,7 +18,9 @@
     ],
     "require": {
         "php": "^8.3",
-        "illuminate/support": "^12.0||^13.0"
+        "illuminate/database": "^12.0||^13.0",
+        "illuminate/support": "^12.0||^13.0",
+        "livewire/livewire": "^4.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",
@@ -32,12 +34,12 @@
     },
     "autoload": {
         "psr-4": {
-            "DynamicComponents\\DynamicComponents\\": "src/"
+            "Pjuros\\DynamicComponents\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "DynamicComponents\\DynamicComponents\\Tests\\": "tests/",
+            "Pjuros\\DynamicComponents\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/",
             "Workbench\\Database\\Factories\\": "workbench/database/factories/",
             "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
@@ -87,10 +89,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "DynamicComponents\\DynamicComponents\\DynamicComponentsServiceProvider"
+                "Pjuros\\DynamicComponents\\DynamicComponentsServiceProvider"
             ],
             "aliases": {
-                "DynamicComponents": "DynamicComponents\\DynamicComponents\\Facades\\DynamicComponents"
+                "DynamicComponents": "Pjuros\\DynamicComponents\\Facades\\DynamicComponents"
             }
         }
     },

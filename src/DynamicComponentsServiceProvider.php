@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace DynamicComponents\DynamicComponents;
+namespace Pjuros\DynamicComponents;
 
-use DynamicComponents\DynamicComponents\Console\Commands\DynamicComponentsCommand;
 use Illuminate\Support\ServiceProvider;
+use Pjuros\DynamicComponents\Console\Commands\DynamicComponentsCommand;
 
 class DynamicComponentsServiceProvider extends ServiceProvider
 {

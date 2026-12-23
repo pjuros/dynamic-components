@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace DynamicComponents\DynamicComponents;
+namespace Pjuros\DynamicComponents;
 
 class DynamicComponents
 {

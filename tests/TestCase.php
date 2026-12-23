@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace DynamicComponents\DynamicComponents\Tests;
+namespace Pjuros\DynamicComponents\Tests;
 
-use DynamicComponents\DynamicComponents\DynamicComponentsServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
+use Pjuros\DynamicComponents\DynamicComponentsServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
