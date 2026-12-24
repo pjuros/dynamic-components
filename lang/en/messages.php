@@ -18,6 +18,7 @@ return [
     'of' => 'of',
     'filtered_from_total' => 'filtered from',
     'columns' => 'Columns',
+    'page_size' => 'Rows per page',
     'reset_columns' => 'Reset column order and visibility',
     'drag_to_reorder' => 'Drag to reorder columns',
 ];

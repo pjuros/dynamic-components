@@ -6,6 +6,7 @@ namespace Pjuros\DynamicComponents\DynamicTable;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Pjuros\DynamicComponents\Models\DTColumnPreference;
 
 class ColumnPreferenceStore
@@ -14,14 +15,14 @@ class ColumnPreferenceStore
      * Additional key columns for shared databases, e.g. ['tenant_id' => $tenantId].
      * These must also be part of the database's unique index.
      *
-     * @return array<string, int|string>
+     * @return array<non-empty-string, int|string>
      */
     protected function scope(): array
     {
         return [];
     }
 
-    /** @return array<string, int|string> */
+    /** @return non-empty-array<non-empty-string, int|string> */
     private function key(string $table): array
     {
         return ['user_id' => auth()->id(), 'table_class' => $table] + $this->scope();
@@ -34,6 +35,24 @@ class ColumnPreferenceStore
         $model = config('dynamic-components.column_preferences.model', DTColumnPreference::class);
 
         return $model::query();
+    }
+
+    private function tablePreferences(): QueryBuilder
+    {
+        return $this->query()->getModel()->getConnection()->table('dt_table_preferences');
+    }
+
+    public function pageSize(string $table): ?int
+    {
+        $size = $this->tablePreferences()->where($this->key($table))->value('page_size');
+
+        return $size === null ? null : (int) $size;
+    }
+
+    public function savePageSize(string $table, int $size): void
+    {
+        $key = $this->key($table);
+        $this->tablePreferences()->upsert([$key + ['page_size' => $size]], array_keys($key), ['page_size']);
     }
 
     /** @return array<string, array{visible: bool, sort_order: int|null}> */
