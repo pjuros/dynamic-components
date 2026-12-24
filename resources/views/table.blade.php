@@ -13,6 +13,30 @@
                     </td>
                     {{ $data->links($paginatorTemplate, ['total' => $total]) }}
                     @if ($preferencesEnabled)
+                        @if ($pageSizes)
+                            <td class="w-1 ps-2">
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-sm btn-icon" data-bs-toggle="dropdown"
+                                            aria-expanded="false" wire:ignore.self
+                                            aria-label="{{ __('dynamic-components::messages.page_size') }}: {{ $pageSize }}"
+                                            title="{{ __('dynamic-components::messages.page_size') }}: {{ $pageSize }}">
+                                        {{ $pageSize }}
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-end" wire:ignore.self>
+                                        <div class="dropdown-header">{{ __('dynamic-components::messages.page_size') }}</div>
+                                        @foreach ($pageSizes as $size)
+                                            <button type="button" @class(['dropdown-item', 'active' => $size === $pageSize])
+                                                    wire:click="setPageSize({{ $size }})" aria-pressed="{{ $size === $pageSize ? 'true' : 'false' }}">
+                                                {{ $size }}
+                                                @if ($size === $pageSize)
+                                                    <i class="ti ti-check ms-auto" aria-hidden="true"></i>
+                                                @endif
+                                            </button>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </td>
+                        @endif
                         <td class="w-1 ps-2">
                             <div class="dropdown">
                                 <button type="button" class="btn btn-sm btn-icon" data-bs-toggle="dropdown"

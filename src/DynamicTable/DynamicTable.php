@@ -33,6 +33,9 @@ abstract class DynamicTable extends Component
     #[Locked]
     public int $pageSize = 15;
 
+    /** @var list<positive-int> */
+    protected array $pageSizes = [5, 10, 15, 20, 25, 50];
+
     #[Locked]
     public bool $enableRowClick = false;
 
@@ -48,7 +51,30 @@ abstract class DynamicTable extends Component
     #[Locked]
     public string $docExcelRoute = '';
 
-    public function mount(): void {}
+    public function mount(): void
+    {
+        if (! $this->preferencesEnabled() || $this->pageSizes === []) {
+            return;
+        }
+
+        $saved = app(ColumnPreferenceStore::class)->pageSize(static::class);
+
+        if ($saved !== null && in_array($saved, $this->pageSizes, true)) {
+            $this->pageSize = $saved;
+        } elseif (! in_array($this->pageSize, $this->pageSizes, true)) {
+            $this->pageSize = $this->pageSizes[0];
+        }
+    }
+
+    public function setPageSize(int $size): void
+    {
+        abort_unless($this->preferencesEnabled(), 403);
+        abort_unless($size > 0 && in_array($size, $this->pageSizes, true), 422);
+
+        app(ColumnPreferenceStore::class)->savePageSize(static::class, $size);
+        $this->pageSize = $size;
+        $this->resetPage();
+    }
 
     public function clearSearch(): void
     {
@@ -219,6 +245,7 @@ abstract class DynamicTable extends Component
 
         return view($this->tableTemplate, [
             'preferencesEnabled' => $this->preferencesEnabled(),
+            'pageSizes' => $this->pageSizes,
             'columnOptions' => $columns,
             'columns' => array_filter($columns, fn (Column $column): bool => $column->visible),
             'rowFormatter' => $this->rowFormatter(),

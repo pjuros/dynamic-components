@@ -18,6 +18,7 @@ return [
     'of' => 'od',
     'filtered_from_total' => 'filtrirano od',
     'columns' => 'Stupci',
+    'page_size' => 'Redaka po stranici',
     'reset_columns' => 'Vrati zadani redoslijed i vidljivost stupaca',
     'drag_to_reorder' => 'Povucite za promjenu redoslijeda stupaca',
 ];

@@ -54,6 +54,11 @@ class DynamicComponentsServiceProvider extends ServiceProvider
             __DIR__.'/../database/migrations' => database_path('migrations'),
         ], ['dynamic-components', 'dynamic-components-migrations']);
 
+        $tableMigration = '2026_12_24_000000_create_dt_table_preferences_table.php';
+        $this->publishesMigrations([
+            __DIR__.'/../database/migrations/'.$tableMigration => database_path('migrations/'.$tableMigration),
+        ], 'dynamic-components-table-preferences-migration');
+
         $this->commands([
             DynamicComponentsCommand::class,
         ]);

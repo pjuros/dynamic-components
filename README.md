@@ -32,12 +32,21 @@ php artisan vendor:publish --tag="dynamic-components-config"
 
 ### Publishing and Running the Migrations
 
-Authenticated tables store column visibility and order by default. For a new installation with a standard `users.id` key, publish the migration once. Skip this step if you already have `dt_column_preferences` with `sort_order`, or if you disable preferences.
+Authenticated tables store column visibility, order and page size by default. For a new installation with a standard `users.id` key, publish both migrations once. Skip this step if you disable preferences.
 
 ```bash
 php artisan vendor:publish --tag="dynamic-components-migrations"
 php artisan migrate
 ```
+
+**Upgrading from v1.0.0:** If you already have `dt_column_preferences`, publish only the new migration. Commit it with your application and run it before serving the updated tables.
+
+```bash
+php artisan vendor:publish --tag="dynamic-components-table-preferences-migration"
+php artisan migrate
+```
+
+If you published the table view, merge the new dropdown from `resources/views/table.blade.php` into your copy.
 
 ### Publishing the Views
 
@@ -108,13 +117,26 @@ class Customers extends DynamicTable
 
 Render `<livewire:customers />`. Use `hidden()` to exclude a column from the picker or `visible(false)` to let users opt in. `field()` accepts separate display, sort and search fields. Supply only trusted SQL expressions for search. The default view escapes ordinary values. `dataFormatters()` return HTML, so escape user content with `e()` inside those callbacks.
 
-## Column preferences and tenancy
+## Page size
 
-The default model uses the application's current database connection. Set `column_preferences.enabled` to `false` to disable storage and hide the picker. Guests always use the declared defaults. Preferences are keyed by user, concrete Livewire class and column field.
+The numbered-list button beside Columns opens the page size menu. Its tooltip shows the current number of rows per page. Choosing a size returns to page one and saves the choice in `dt_table_preferences` for the signed-in user and concrete table class. The choices are 5, 10, 15, 20, 25 and 50, with 15 selected initially.
+
+Override the choices and initial size in your `DynamicTable` subclass:
+
+```php
+protected array $pageSizes = [10, 25, 50, 100];
+public int $pageSize = 25;
+```
+
+Use positive integers. A saved value outside the list is ignored. If the initial size is also missing, the first option is used. Set `$pageSizes = []` to hide the selector and keep a fixed size. If you override `mount()`, call `parent::mount()` after setting your defaults.
+
+## Table preferences and tenancy
+
+Both preferences use the configured column model's database connection. Set `column_preferences.enabled` to `false` to disable storage and hide both pickers. Guests always use the declared defaults.
 
 **Separate databases:** resolve the current tenant before every Livewire request. Use tenant-aware form models and table queries. If your application selects the connection per model, extend `Pjuros\DynamicComponents\Models\DTColumnPreference` with your connection or tenancy trait and set `column_preferences.model` to your subclass. No tenancy library is required by the package.
 
-**Shared database:** include a non-null `tenant_id` in the preference table and replace the default unique index with `(tenant_id, user_id, table_class, field)`. A model global scope alone cannot populate an upsert. Extend the store and bind it in your application's service provider:
+**Shared database:** include a non-null `tenant_id` in both preference tables. Use `(tenant_id, user_id, table_class, field)` for the column preferences unique index and `(tenant_id, user_id, table_class)` for the table preferences primary key. A model global scope alone cannot populate an upsert. Extend the store and bind it in your application's service provider:
 
 ```php
 use Pjuros\DynamicComponents\DynamicTable\ColumnPreferenceStore;
