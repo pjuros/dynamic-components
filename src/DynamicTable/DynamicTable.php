@@ -36,6 +36,10 @@ abstract class DynamicTable extends Component
     /** @var list<positive-int> */
     protected array $pageSizes = [5, 10, 15, 20, 25, 50];
 
+    /** @var list<positive-int>|null */
+    #[Locked]
+    public ?array $pageSizeOptions = null;
+
     #[Locked]
     public bool $enableRowClick = false;
 
@@ -66,10 +70,17 @@ abstract class DynamicTable extends Component
         }
     }
 
+    /** @return list<positive-int> */
+    private function allowedPageSizes(): array
+    {
+        // Livewire only persists public properties after the initial render.
+        return $this->pageSizeOptions ??= $this->pageSizes;
+    }
+
     public function setPageSize(int $size): void
     {
         abort_unless($this->preferencesEnabled(), 403);
-        abort_unless($size > 0 && in_array($size, $this->pageSizes, true), 422);
+        abort_unless($size > 0 && in_array($size, $this->allowedPageSizes(), true), 422);
 
         app(ColumnPreferenceStore::class)->savePageSize(static::class, $size);
         $this->pageSize = $size;
@@ -245,7 +256,7 @@ abstract class DynamicTable extends Component
 
         return view($this->tableTemplate, [
             'preferencesEnabled' => $this->preferencesEnabled(),
-            'pageSizes' => $this->pageSizes,
+            'pageSizes' => $this->allowedPageSizes(),
             'columnOptions' => $columns,
             'columns' => array_filter($columns, fn (Column $column): bool => $column->visible),
             'rowFormatter' => $this->rowFormatter(),

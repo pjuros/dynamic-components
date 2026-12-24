@@ -128,7 +128,17 @@ protected array $pageSizes = [10, 25, 50, 100];
 public int $pageSize = 25;
 ```
 
-Use positive integers. A saved value outside the list is ignored. If the initial size is also missing, the first option is used. Set `$pageSizes = []` to hide the selector and keep a fixed size. If you override `mount()`, call `parent::mount()` after setting your defaults.
+Use positive integers. A saved value outside the list is ignored. If the initial size is also missing, the first option is used. Set `$pageSizes = []` to hide the selector and keep a fixed size.
+
+For dynamic choices, set `$this->pageSizes` before calling `parent::mount()` so the saved size is checked against your list. Livewire keeps these choices for subsequent requests.
+
+```php
+public function mount(): void
+{
+    $this->pageSizes = range(1, 9);
+    parent::mount();
+}
+```
 
 ## Table preferences and tenancy
 
